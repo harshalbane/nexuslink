@@ -1,3 +1,10 @@
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+
+export function apiUrl(url) {
+  if (!url || /^https?:\/\//i.test(url)) return url;
+  return API_BASE_URL ? `${API_BASE_URL}${url.startsWith('/') ? '' : '/'}${url}` : url;
+}
+
 export async function fetchApi(url, options = {}) {
   const token = localStorage.getItem('nexuslink_token');
   const headers = { ...(options.headers || {}) };
@@ -13,7 +20,7 @@ export async function fetchApi(url, options = {}) {
 
   if (token) headers['Authorization'] = `Bearer ${token}`;
 
-  return fetch(url, { ...options, headers, body });
+  return fetch(apiUrl(url), { ...options, headers, body });
 }
 
 export async function apiJson(url, options = {}) {
