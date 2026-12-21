@@ -6,7 +6,15 @@ export default function Footer() {
       <div className="footer-inner">
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <div className="brand-icon" style={{ width: 34, height: 34, fontSize: '0.95rem' }}>
-            <i className="fa-solid fa-cube" />
+            <img
+              src="/logo.png"
+              alt="NexusLink Logo"
+              className="brand-logo-img"
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = '/logo.jpeg';
+              }}
+            />
           </div>
           <div>
             <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-main)' }}>
